@@ -12,6 +12,17 @@ class InspectionController {
     }
   }
 
+  // Get inspection template for vehicle type
+  async getInspectionTemplate(req, res, next) {
+    try {
+      const { vehicleType } = req.params;
+      const template = await inspectionService.getInspectionTemplate(vehicleType);
+      sendResponse(res, template || {}, 200, 'Template retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
   // Add inspection item
   async addInspectionItem(req, res, next) {
     try {
@@ -67,6 +78,18 @@ class InspectionController {
     try {
       const report = await inspectionService.getReport(req.params.bookingId);
       sendResponse(res, report, 200, 'Inspection report retrieved successfully');
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  // Get vehicle inspection history
+  async getVehicleInspectionHistory(req, res, next) {
+    try {
+      const { vehicleId } = req.params;
+      const limit = req.query.limit || 10;
+      const history = await inspectionService.getVehicleInspectionHistory(vehicleId, limit);
+      sendResponse(res, history, 200, 'Vehicle inspection history retrieved successfully');
     } catch (error) {
       next(error);
     }
